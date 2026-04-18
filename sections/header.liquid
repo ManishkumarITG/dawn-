@@ -1,0 +1,371 @@
+{%- style -%}
+  .fk-header { font-family: Roboto, Arial, sans-serif; }
+
+  /* ---------- Top blue bar ---------- */
+  .fk-topbar {
+    background: #2874f0;
+    padding: 10px 40px;
+  }
+  .fk-topbar__inner {
+    max-width: 1248px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  /* ---------- Logo ---------- */
+  .fk-logo {
+    display: inline-flex;
+    flex-direction: column;
+    line-height: 1;
+    text-decoration: none;
+    color: #fff;
+    font-style: italic;
+    flex-shrink: 0;
+  }
+  .fk-logo__name {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+  .fk-logo__tagline {
+    font-size: 11px;
+    margin-top: 2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .fk-logo__plus { color: #f9e107; font-weight: 500; }
+  .fk-logo__star { color: #f9e107; font-size: 10px; }
+
+  /* ---------- Search ---------- */
+  .fk-search {
+    flex: 1 1 auto;
+    position: relative;
+    max-width: 560px;
+  }
+  .fk-search__input {
+    width: 100%;
+    height: 36px;
+    border: none;
+    border-radius: 2px;
+    padding: 0 44px 0 14px;
+    font-size: 14px;
+    color: #212121;
+    background: #fff;
+    outline: none;
+    box-shadow: 0 1px 1px 0 rgba(0,0,0,0.1);
+  }
+  .fk-search__input::placeholder { color: #a8a8a8; }
+  .fk-search__submit {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: 44px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: #2874f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .fk-search__submit svg { width: 18px; height: 18px; }
+
+  /* ---------- Buttons / links ---------- */
+  .fk-login {
+    background: #fff;
+    color: #2874f0;
+    font-weight: 600;
+    font-size: 16px;
+    padding: 5px 40px;
+    border-radius: 2px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    min-width: 140px;
+    text-align: center;
+  }
+  .fk-link {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .fk-link .chev { font-size: 10px; }
+  .fk-cart { gap: 6px; }
+  .fk-cart svg { width: 16px; height: 16px; fill: currentColor; }
+  .fk-cart__count {
+    background: #ff6161;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 1px 6px;
+    margin-left: 2px;
+  }
+
+  /* ---------- Category strip ---------- */
+  .fk-categories {
+    background: #fff;
+    box-shadow: 0 2px 4px 0 rgba(0,0,0,0.08);
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .fk-categories__inner {
+    max-width: 1248px;
+    margin: 0 auto;
+    padding: 12px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    overflow-x: auto;
+  }
+  .fk-category {
+    color: #212121;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 6px 8px;
+  }
+  .fk-category:hover { color: #2874f0; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 768px) {
+    .fk-topbar { padding: 8px 12px; }
+    .fk-topbar__inner { gap: 10px; }
+    .fk-login { padding: 5px 18px; min-width: 0; }
+    .fk-link--hide-mobile { display: none; }
+    .fk-categories__inner { padding: 10px 12px; gap: 16px; justify-content: flex-start; }
+  }
+{%- endstyle -%}
+
+{% liquid
+  assign header_tag = 'div'
+  if section.settings.sticky_header_type != 'none'
+    assign header_tag = 'sticky-header'
+  endif
+%}
+
+<{{ header_tag }}
+  {% if header_tag == 'sticky-header' %}
+    data-sticky-type="{{ section.settings.sticky_header_type }}"
+  {% endif %}
+  class="fk-header"
+>
+  {% comment %} ---------- Top blue bar ---------- {% endcomment %}
+  <div class="fk-topbar">
+    <div class="fk-topbar__inner">
+      <a href="{{ routes.root_url }}" class="fk-logo" aria-label="{{ shop.name }}">
+        <span class="fk-logo__name">{{ shop.name }}</span>
+        <span class="fk-logo__tagline">
+          Explore <span class="fk-logo__plus">Plus</span>
+          <span class="fk-logo__star">&#9733;</span>
+        </span>
+      </a>
+
+      <form action="{{ routes.search_url }}" method="get" role="search" class="fk-search">
+        <input
+          type="text"
+          name="q"
+          value="{{ search.terms | escape }}"
+          placeholder="Search for products, brands and more"
+          aria-label="Search"
+          class="fk-search__input"
+          autocomplete="off"
+        >
+        <button type="submit" class="fk-search__submit" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+          </svg>
+        </button>
+      </form>
+
+      {%- if shop.customer_accounts_enabled -%}
+        <a
+          href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+          class="fk-login"
+          rel="nofollow"
+        >
+          {%- if customer -%}Account{%- else -%}Login{%- endif -%}
+        </a>
+      {%- else -%}
+        <a href="{{ routes.account_login_url }}" class="fk-login">Login</a>
+      {%- endif -%}
+
+      {%- if section.settings.seller_link != blank -%}
+        <a href="{{ section.settings.seller_link }}" class="fk-link fk-link--hide-mobile">
+          {{ section.settings.seller_text | default: 'Become a Seller' }}
+        </a>
+      {%- else -%}
+        <a href="#" class="fk-link fk-link--hide-mobile">Become a Seller</a>
+      {%- endif -%}
+
+      <a href="#" class="fk-link fk-link--hide-mobile">
+        More <span class="chev">&#9662;</span>
+      </a>
+
+      <a href="{{ routes.cart_url }}" class="fk-link fk-cart" id="cart-icon-bubble">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 4h-2l-1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2h-11.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1h-14.31l-.94-2h-2.91zm1 16c0 1.1.89 2 1.99 2s2.01-.9 2.01-2-.9-2-2-2-2 .9-2 2zm9 0c0 1.1.89 2 1.99 2s2.01-.9 2.01-2-.9-2-2-2-2 .9-2 2z"/>
+        </svg>
+        Cart
+        {%- if cart.item_count > 0 -%}
+          <span class="fk-cart__count">{{ cart.item_count }}</span>
+        {%- endif -%}
+      </a>
+    </div>
+  </div>
+
+  {% comment %} ---------- Category strip ---------- {% endcomment %}
+  {%- if section.blocks.size > 0 -%}
+    <nav class="fk-categories" aria-label="Categories">
+      <div class="fk-categories__inner">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'category' -%}
+            <a
+              href="{{ block.settings.link | default: '#' }}"
+              class="fk-category"
+              {{ block.shopify_attributes }}
+            >
+              {{ block.settings.name | default: 'Category' }}
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </nav>
+  {%- endif -%}
+</{{ header_tag }}>
+
+{% javascript %}
+  class StickyHeader extends HTMLElement {
+    connectedCallback() {
+      this.header = this;
+      this.headerIsAlwaysSticky =
+        this.getAttribute('data-sticky-type') === 'always' ||
+        this.getAttribute('data-sticky-type') === 'reduce-logo-size';
+
+      this.setHeaderHeight();
+      window.addEventListener('resize', this.setHeaderHeight.bind(this));
+
+      if (this.headerIsAlwaysSticky) {
+        this.classList.add('shopify-section-header-sticky');
+      }
+
+      this.currentScrollTop = 0;
+      window.addEventListener('scroll', this.onScroll.bind(this), false);
+    }
+
+    setHeaderHeight() {
+      document.documentElement.style.setProperty('--header-height', `${this.offsetHeight}px`);
+    }
+
+    onScroll() {
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      if (scrollTop > 100 && scrollTop > this.currentScrollTop) {
+        this.classList.add('shopify-section-header-hidden', 'shopify-section-header-sticky');
+      } else if (scrollTop < this.currentScrollTop && scrollTop > 100) {
+        this.classList.add('shopify-section-header-sticky');
+        this.classList.remove('shopify-section-header-hidden');
+      } else if (scrollTop <= 10) {
+        this.classList.remove('shopify-section-header-hidden', 'shopify-section-header-sticky');
+      }
+      this.currentScrollTop = scrollTop;
+    }
+  }
+  if (!customElements.get('sticky-header')) {
+    customElements.define('sticky-header', StickyHeader);
+  }
+{% endjavascript %}
+
+<script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Organization",
+    "name": {{ shop.name | json }},
+    {% if settings.logo %}
+      "logo": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }},
+    {% endif %}
+    "url": {{ request.origin | append: page.url | json }}
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "max_blocks": 20,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Top bar links"
+    },
+    {
+      "type": "text",
+      "id": "seller_text",
+      "label": "Seller link text",
+      "default": "Become a Seller"
+    },
+    {
+      "type": "url",
+      "id": "seller_link",
+      "label": "Seller link URL"
+    },
+    {
+      "type": "header",
+      "content": "Sticky behavior"
+    },
+    {
+      "type": "select",
+      "id": "sticky_header_type",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "on-scroll-up", "label": "On scroll up" },
+        { "value": "always", "label": "Always" }
+      ],
+      "default": "on-scroll-up",
+      "label": "Sticky header"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Category name",
+          "default": "Category"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Category link"
+        }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "category", "settings": { "name": "Grocery" } },
+      { "type": "category", "settings": { "name": "Mobiles" } },
+      { "type": "category", "settings": { "name": "Fashion" } },
+      { "type": "category", "settings": { "name": "Electronics" } },
+      { "type": "category", "settings": { "name": "Home" } },
+      { "type": "category", "settings": { "name": "Appliances" } },
+      { "type": "category", "settings": { "name": "Travel" } },
+      { "type": "category", "settings": { "name": "Top Offers" } },
+      { "type": "category", "settings": { "name": "Beauty, Toys & More" } },
+      { "type": "category", "settings": { "name": "Two Wheelers" } }
+    ]
+  }
+}
+{% endschema %}
